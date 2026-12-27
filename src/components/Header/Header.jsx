@@ -20,12 +20,30 @@ const Header = () => {
           <Logo />
         </LogoWrapper>
         <DesktopNav>
-          <NavLink href="/sale">Sale</NavLink>
-          <NavLink href="/new">New&nbsp;Releases</NavLink>
-          <NavLink href="/men">Men</NavLink>
-          <NavLink href="/women">Women</NavLink>
-          <NavLink href="/kids">Kids</NavLink>
-          <NavLink href="/collections">Collections</NavLink>
+          <NavLink href="/sale">
+            <span>Sale</span>
+            <span>Sale</span>
+          </NavLink>
+          <NavLink href="/new">
+            <span>New&nbsp;Releases</span>
+            <span>New&nbsp;Releases</span>
+          </NavLink>
+          <NavLink href="/men">
+            <span>Men</span>
+            <span>Men</span>
+          </NavLink>
+          <NavLink href="/women">
+            <span>Women</span>
+            <span>Women</span>
+          </NavLink>
+          <NavLink href="/kids">
+            <span>Kids</span>
+            <span>Kids</span>
+          </NavLink>
+          <NavLink href="/collections">
+            <span>Collections</span>
+            <span>Collections</span>
+          </NavLink>
         </DesktopNav>
         <MobileActions>
           <ShoppingBagButton>
@@ -120,9 +138,34 @@ const NavLink = styled.a`
   text-decoration: none;
   color: var(--color-gray-900);
   font-weight: ${WEIGHTS.medium};
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  overflow: hidden;
 
   &:first-of-type {
     color: var(--color-secondary);
+  }
+
+  & > span:nth-of-type(1) {
+    display: inline-block;
+    transform: translateY(0%);
+    transition: transform 0.25s ease-out 0s;
+  }
+
+  & > span:nth-of-type(2) {
+    position: absolute;
+    transform: translateY(100%);
+    transition: transform 0.25s ease-out 0s;
+    font-weight: ${WEIGHTS.bold};
+  }
+
+  &:hover > span:nth-of-type(1) {
+    transform: translateY(-100%);
+  }
+
+  &:hover > span:nth-of-type(2) {
+    transform: translateY(0%);
   }
 `;
 
