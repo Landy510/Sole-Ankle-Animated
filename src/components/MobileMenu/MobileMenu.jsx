@@ -1,5 +1,5 @@
 import React from 'react';
-import styled from 'styled-components';
+import styled, {keyframes} from 'styled-components';
 import * as Dialog from '@radix-ui/react-dialog';
 
 import { QUERIES, WEIGHTS } from '../../constants';
@@ -42,10 +42,55 @@ const MobileMenu = ({ isOpen, onDismiss }) => {
   );
 };
 
+const fadeIn = keyframes`
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+`;
+
+const fadeOut = keyframes`
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+`;
+
+const slideIn = keyframes`
+  from {
+    transform: translateX(100%);
+  }
+  to {
+    transform: translateX(0%);
+  }
+`
+
+const slideOut = keyframes`
+  from {
+    transform: translateX(0%);
+  }
+  to {
+    transform: translateX(100%);
+  }
+`
+
 const Overlay = styled(Dialog.Overlay)`
   position: fixed;
   inset: 0;
   background: var(--color-backdrop);
+  /* 開啟狀態 (data-state="open") */
+  &[data-state='open'] {
+    animation: ${fadeIn} 250ms ease 0ms forwards;
+  }
+
+  /* 關閉狀態 (data-state="closed") */
+  &[data-state='closed'] {
+    animation: ${fadeOut} 150ms ease 100ms forwards;
+  }
 `;
 
 const Content = styled(Dialog.Content)`
@@ -59,6 +104,13 @@ const Content = styled(Dialog.Content)`
   padding: 24px 32px;
   display: flex;
   flex-direction: column;
+  transform: translateX(100%);
+  &[data-state='open'] {
+    animation: ${slideIn} 250ms ease 100ms forwards;
+  }
+  &[data-state='closed'] {
+    animation: ${slideOut} 250ms ease 0ms forwards;
+  }
 `;
 
 const CloseButton = styled(UnstyledButton)`
@@ -72,6 +124,8 @@ const Nav = styled.nav`
   display: flex;
   flex-direction: column;
   gap: 16px;
+  opacity: 0;
+  animation: ${fadeIn} 250ms ease 300ms forwards;
 `;
 
 const NavLink = styled.a`
@@ -95,6 +149,8 @@ const Footer = styled.footer`
   flex-direction: column;
   gap: 14px;
   justify-content: flex-end;
+  opacity: 0;
+  animation: ${fadeIn} 250ms ease 300ms forwards;
 `;
 
 const SubLink = styled.a`
