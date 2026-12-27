@@ -91,6 +91,7 @@ const Image = styled.img`
   display: block;
   width: 100%;
   transition: transform 0.25s ease-out 0s;
+  transform-origin: 50% 75%;
   &:hover {
     transform: scale(1.1);
   }
